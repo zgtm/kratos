@@ -45,6 +45,10 @@ func ErrAddressNotVerified() *herodot.DefaultError {
 	return herodot.ErrBadRequest().WithID(text.ErrIDAddressNotVerified).WithError("your email or phone address is not yet verified").WithReason("Your account's email or phone address are not verified yet. Please check your email or phone inbox or re-request verification.")
 }
 
+func ErrImpossibleTravel() *herodot.DefaultError {
+	return herodot.ErrBadRequest().WithID(text.ErrIDImpossibleTravelSpeed).WithError("impossible travel speed detected").WithReason("Based on your last usage, you seem to have been traveling faster than possible")
+}
+
 // ErrSessionHasAALAlready is returned when one attempts to upgrade the AAL of an active session which already has that AAL.
 func ErrSessionHasAALAlready() *herodot.DefaultError {
 	return herodot.ErrUnauthorized().WithID(text.ErrIDSessionHasAALAlready).WithError("session has the requested authenticator assurance level already").WithReason("The session has the requested AAL already.")
